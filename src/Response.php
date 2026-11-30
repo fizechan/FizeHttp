@@ -186,4 +186,36 @@ class Response extends Message implements ResponseInterface
             throw new InvalidArgumentException('Status code must be an integer value between 1xx and 5xx.');
         }
     }
+
+    /**
+     * 发送响应
+     */
+    public function send()
+    {
+        header('HTTP/' . $this->getProtocolVersion() . ' ' . $this->getStatusCode() . ' ' . $this->getReasonPhrase());
+        header('Status: ' . $this->getStatusCode() . ' ' . $this->getReasonPhrase());
+        foreach ($this->getHeaders() as $key => $header) {
+            header($key . ': ' . implode(', ', $header));
+        }
+        echo $this->getBody()->getContents();
+    }
+
+    /**
+     * 强制浏览器不进行缓存
+     */
+    public function noCache(): Response
+    {
+        return $this->withHeader('Cache-Control', 'no-cache')->withHeader('Pragma', 'no-cache');
+    }
+
+    /**
+     * 页面输出类型
+     * @param string $content_type 输出类型
+     * @param string $charset      输出编码
+     * @return Response
+     */
+    public function contentType(string $content_type, string $charset = 'utf-8'): Response
+    {
+        return $this->withHeader('Content-Type', $content_type . '; charset=' . $charset);
+    }
 }
