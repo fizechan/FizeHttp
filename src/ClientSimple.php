@@ -24,16 +24,16 @@ class ClientSimple
 
     /**
      * 初始化
-     * @param string      $host       主机名
-     * @param string|null $cookie_dir 指定保存COOKIE文件的路径，默认null表示不使用COOKIE
-     * @param int         $time_out   设定超时时间,默认30秒
-     * @param int         $retries    curl重试次数
-     * @param array       $opts       CURL选项
+     * @param string      $host      主机名
+     * @param string|null $cookieDir 指定保存COOKIE文件的路径，默认null表示不使用COOKIE
+     * @param int         $timeOut   设定超时时间,默认30秒
+     * @param int         $retries   curl重试次数
+     * @param array       $opts      CURL选项
      */
-    public function __construct(string $host = '', string $cookie_dir = null, int $time_out = 30, int $retries = 1, array $opts = [])
+    public function __construct(string $host = '', string $cookieDir = null, int $timeOut = 30, int $retries = 1, array $opts = [])
     {
         $this->host = $host;
-        $this->client = new Client($cookie_dir, $time_out, $retries);
+        $this->client = new Client($cookieDir, $timeOut, $retries);
         if ($opts) {
             $this->client->setOptions($opts);
         }

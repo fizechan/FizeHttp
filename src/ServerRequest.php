@@ -44,17 +44,17 @@ class ServerRequest extends Request implements ServerRequestInterface
 
     /**
      * 构造
-     * @param string                               $method           请求方式
-     * @param string|UriInterface                  $uri              请求URI
-     * @param string|null|resource|StreamInterface $body             请求体
-     * @param array                                $headers          报头信息
-     * @param array                                $serverParams     服务器参数，如 $_SERVER
-     * @param string                               $protocol_version 协议版本
+     * @param string                               $method          请求方式
+     * @param string|UriInterface                  $uri             请求URI
+     * @param string|null|resource|StreamInterface $body            请求体
+     * @param array                                $headers         报头信息
+     * @param array                                $serverParams    服务器参数，如 $_SERVER
+     * @param string                               $protocolVersion 协议版本
      */
-    public function __construct(string $method, $uri, $body = null, array $headers = [], array $serverParams = [], string $protocol_version = '1.1')
+    public function __construct(string $method, $uri, $body = null, array $headers = [], array $serverParams = [], string $protocolVersion = '1.1')
     {
         $this->serverParams = $serverParams;
-        parent::__construct($method, $uri, $body, $headers, $protocol_version);
+        parent::__construct($method, $uri, $body, $headers, $protocolVersion);
     }
 
     /**
@@ -171,7 +171,7 @@ class ServerRequest extends Request implements ServerRequestInterface
      * @param mixed  $default 默认值
      * @return mixed
      */
-    public function getAttribute(string$name, $default = null)
+    public function getAttribute(string $name, $default = null)
     {
         if (false === array_key_exists($name, $this->attributes)) {
             return $default;

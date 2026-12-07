@@ -34,9 +34,9 @@ class Request extends Message implements RequestInterface
      * @param string|UriInterface                  $uri              请求URI
      * @param string|null|resource|StreamInterface $body             请求体
      * @param array                                $headers          报头信息
-     * @param string                               $protocol_version 协议版本
+     * @param string                               $protocolVersion 协议版本
      */
-    public function __construct(string $method, $uri, $body = null, array $headers = [], string $protocol_version = '1.1')
+    public function __construct(string $method, $uri, $body = null, array $headers = [], string $protocolVersion = '1.1')
     {
         $this->assertMethod($method);
         if (!($uri instanceof UriInterface)) {
@@ -48,7 +48,7 @@ class Request extends Message implements RequestInterface
         if ($headers) {
             $this->setHeaders($headers);
         }
-        $this->protocolVersion = $protocol_version;
+        $this->protocolVersion = $protocolVersion;
 
         if (!$this->hasHeader('host')) {
             $this->updateHostFromUri();

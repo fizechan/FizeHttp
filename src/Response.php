@@ -93,13 +93,13 @@ class Response extends Message implements ResponseInterface
 
     /**
      * 构造
-     * @param string|null|resource|StreamInterface $body             响应体
-     * @param int                                  $status           状态码
-     * @param array                                $headers          报头
-     * @param string                               $protocol_version 协议版本
-     * @param string|null                          $reason           状态短语
+     * @param string|null|resource|StreamInterface $body            响应体
+     * @param int                                  $status          状态码
+     * @param array                                $headers         报头
+     * @param string                               $protocolVersion 协议版本
+     * @param string|null                          $reason          状态短语
      */
-    public function __construct($body = null, int $status = 200, array $headers = [], string $protocol_version = '1.1', ?string $reason = null)
+    public function __construct($body = null, int $status = 200, array $headers = [], string $protocolVersion = '1.1', ?string $reason = null)
     {
         $this->assertStatusCodeIsInteger($status);
         $this->assertStatusCodeRange($status);
@@ -124,7 +124,7 @@ class Response extends Message implements ResponseInterface
             $this->reasonPhrase = (string)$reason;
         }
 
-        $this->protocolVersion = $protocol_version;
+        $this->protocolVersion = $protocolVersion;
     }
 
     /**
